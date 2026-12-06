@@ -1,0 +1,274 @@
+/* ========================================
+   GENERAL STYLING
+======================================== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #141414;
+  color: #eeeeee;
+  font-family: Arial, sans-serif;
+}
+
+.app {
+  max-width: 1300px;
+  margin: auto;
+  padding: 20px;
+}
+
+h2 {
+  font-size: 20px;
+  margin-top: 0;
+  overflow-wrap: anywhere;
+}
+
+p {
+  line-height: 1.5;
+}
+
+button,
+select,
+input {
+  font: inherit;
+  color: #eeeeee;
+  background: #292929;
+  border: 1px solid #555;
+  border-radius: 4px;
+  padding: 9px;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+a {
+  color: #eeeeee;
+}
+
+/* ========================================
+   HEADER AND NAVIGATION
+======================================== */
+.page-header {
+  text-align: center;
+  border-bottom: 1px solid #783333;
+  margin-bottom: 24px;
+}
+
+.page-header h1 {
+  font-family: Georgia, serif;
+  margin-bottom: 8px;
+}
+
+.page-header h1 span {
+  color: #d34b4b;
+}
+
+nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+nav button {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+}
+
+nav button.active {
+  border-bottom-color: #d34b4b;
+}
+
+/* ========================================
+   HOME PAGE LAYOUT
+======================================== */
+.explorer-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) minmax(0, 1fr) minmax(0, 290px);
+  gap: 16px;
+  align-items: start;
+}
+
+.panel {
+  background: #202020;
+  border: 1px solid #663333;
+  border-radius: 5px;
+  padding: 15px;
+  min-width: 0;
+}
+
+.board-panel {
+  text-align: center;
+  width: 100%;
+  max-width: 580px;
+  margin: auto;
+}
+
+.board-controls,
+.color-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* ========================================
+   OPENING SETUP AND MOVES
+======================================== */
+label {
+  display: block;
+  margin: 16px 0 8px;
+}
+
+select,
+input {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.color-buttons button {
+  flex: 1;
+}
+
+.selected {
+  border: 2px solid #d34b4b;
+}
+
+.primary {
+  background: #a62d2d;
+  width: 100%;
+  margin-top: 16px;
+}
+
+.controls-panel {
+  min-width: 0;
+  max-height: 650px;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+
+.move-list {
+  max-height: 230px;
+  overflow-y: auto;
+}
+
+.move-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  background: #303030;
+  margin-bottom: 5px;
+  padding: 8px;
+  font-size: 14px;
+}
+
+.current-move {
+  background: #803030;
+}
+
+.error-message {
+  color: #ff9999;
+}
+
+/* ========================================
+   CHESS VIDEOS
+======================================== */
+.video-card {
+  margin-bottom: 16px;
+}
+
+.video-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.video-card a {
+  text-decoration: none;
+}
+
+.video-card h3 {
+  font-size: 14px;
+  margin: 8px 0 0;
+}
+
+.video-card p {
+  font-size: 12px;
+  color: #bbbbbb;
+  margin: 4px 0;
+}
+
+.all-videos .video-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* ========================================
+   OPENING LIBRARY
+======================================== */
+.library,
+.about {
+  max-width: 900px;
+  margin: auto;
+}
+
+.library-list {
+  max-height: 480px;
+  overflow-y: auto;
+}
+
+.library-row {
+  border-bottom: 1px solid #555;
+  padding: 8px;
+  overflow-wrap: anywhere;
+}
+
+.library-row h3 {
+  font-size: 16px;
+}
+
+/* ========================================
+   SMALLER SCREENS
+======================================== */
+@media (max-width: 900px) {
+  .explorer-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 270px);
+  }
+
+  .video-panel {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .video-panel .video-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .explorer-layout,
+  .all-videos .video-list,
+  .video-panel .video-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .video-panel {
+    grid-row: 3;
+  }
+
+  nav {
+    justify-content: center;
+  }
+}
